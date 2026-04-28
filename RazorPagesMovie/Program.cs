@@ -20,8 +20,10 @@ builder.Services.AddRazorPages(options =>
 builder.Services.AddDbContext<RazorPagesMovieContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("RazorPagesMovieContext") ?? throw new InvalidOperationException("Connection string 'RazorPagesMovieContext' not found.")));
 
-//builder.Services.AddScoped<IMovieRepo, MovieRepoEf>();
-builder.Services.AddSingleton<IMovieRepo, MovieRepoList>();
+builder.Services.AddHttpClient<IMovieRepo, MovieRepoApi>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseAddress"]!);
+});
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     options.SignIn.RequireConfirmedAccount = false)
